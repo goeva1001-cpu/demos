@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  صفحة فهرس لنماذج مواقع العيادات.
+  صفحة فهرس لعشرة نماذج مواقع عربية (RTL).
   كل الأسماء والأرقام والعناوين في النماذج أمثلة للعرض فقط.
   الصور من Pexels برخصة الاستخدام المجاني — التفاصيل في README.
 -->
@@ -8,16 +8,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>نماذج مواقع عيادات ومستشفيات</title>
-<meta name="description" content="أربعة نماذج مواقع عربية للعيادات والمستشفيات: أسنان، قلب، جلدية وتجميل، ومستشفى. تصميم RTL، سريع، ومناسب للموبايل.">
+<title>عشرة نماذج مواقع عربية — عيادات ومصانع وشركات</title>
+<meta name="description" content="عشرة نماذج مواقع عربية RTL: عيادات ومستشفى، مصانع زجاج وبلاستيك وحديد، شركة مقاولات، توزيع غذائي، ومكتب محاسبة. تصميم سريع ومناسب للموبايل.">
 <meta name="theme-color" content="#101a1c">
 <style>
   :root{
-    --ink:#101a1c;
-    --ink-2:#5a6a6c;
-    --paper:#f4f6f6;
-    --line:#dde4e4;
-    --white:#fff;
+    --ink:#101a1c;--ink-2:#5a6a6c;--paper:#f4f6f6;--line:#dde4e4;--white:#fff;
     --font:"Dubai","Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
   }
   *{box-sizing:border-box}
@@ -25,126 +21,127 @@
   h1,h2,h3{margin:0;line-height:1.35;font-weight:700}
   p{margin:0}
   a{color:inherit;text-decoration:none}
-  img{max-width:100%;display:block}
   .wrap{width:min(1080px,100% - 2.2rem);margin-inline:auto}
   header{padding-block:clamp(2.4rem,7vw,4.5rem) clamp(1.6rem,4vw,2.6rem);background:var(--ink);color:#fff}
   .eyebrow{font-size:.78rem;color:#8fb3b3;display:inline-flex;align-items:center;gap:.5rem}
   .eyebrow::before{content:"";width:22px;height:2px;background:#8fb3b3;display:block}
   h1{font-size:clamp(1.7rem,5.2vw,2.7rem);margin-block:.9rem .8rem;color:#fff}
-  header p{color:#b6c7c8;max-width:60ch;font-size:1rem}
+  header p{color:#b6c7c8;max-width:62ch;font-size:1rem}
   .meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
   .meta span{font-size:.78rem;color:#c9d8d9;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:.3rem .8rem}
-
-  main{padding-block:clamp(2rem,5vw,3.4rem)}
-  .grid{display:grid;gap:1.1rem}
-  .card{
-    background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;
-    display:flex;flex-direction:column;
-  }
-  .card .thumb{position:relative;background:#e7edec}
-  .card .thumb img{width:100%;height:190px;object-fit:cover}
-  .card .body{padding:1.1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
-  .card h2{font-size:1.1rem}
-  .card .tag{font-size:.74rem;color:var(--ink-2)}
-  .card p{font-size:.9rem;color:var(--ink-2);line-height:1.8}
-  .card .go{
-    margin-top:auto;display:inline-flex;align-items:center;gap:.45rem;font-size:.86rem;font-weight:700;
-    color:var(--ink);padding-top:.6rem;
-  }
+  main{padding-block:clamp(1.6rem,4vw,2.6rem) clamp(2rem,5vw,3.4rem)}
+  .group{margin-bottom:clamp(1.8rem,4vw,2.8rem)}
+  .group-head{display:flex;align-items:center;gap:.9rem;margin-bottom:1rem}
+  .group-head h2{font-size:clamp(1.05rem,2.6vw,1.3rem)}
+  .group-head .n{font-size:.78rem;color:var(--ink-2)}
+  .group-head::after{content:"";flex:1;height:1px;background:var(--line)}
+  .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:1.15rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;transition:transform .18s,border-color .18s}
+  .card:hover{transform:translateY(-2px);border-color:#b9c8c8}
+  .tag{font-size:.72rem;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:.15rem .6rem;align-self:flex-start}
+  .card h3{font-size:1.05rem}
+  .card p{font-size:.9rem;color:var(--ink-2)}
+  .card .go{margin-top:auto;padding-top:.7rem;font-size:.85rem;font-weight:700;color:#1f6f6f;display:flex;align-items:center;gap:.4rem}
   .card .go::after{content:"←";font-size:.95rem}
-  .card:hover{border-color:#9fb6b6}
-  .note{
-    margin-top:2rem;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem;
-    font-size:.88rem;color:var(--ink-2);line-height:1.9
-  }
-  .note b{color:var(--ink)}
-  footer{border-top:1px solid var(--line);margin-top:2.6rem;padding-block:1.6rem;font-size:.8rem;color:var(--ink-2)}
-  .foot-in{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
-  footer a{text-decoration:underline;text-underline-offset:3px}
-  @media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-  @media (min-width:960px){.grid{grid-template-columns:repeat(4,1fr)} .card .thumb img{height:170px}}
+  footer{padding-block:1.6rem 2.2rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--ink-2)}
+  footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  @media (prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
 <body>
-
 <header>
   <div class="wrap">
-    <span class="eyebrow">نماذج تصميم</span>
-    <h1>أربعة مواقع لعيادات ومستشفى، جاهزة للعرض</h1>
-    <p>
-      كل نموذج صفحة واحدة، عربية من اليمين للشمال، ومبنية للموبايل الأول:
-      خدمات، فريق، حجز على واتساب، مواعيد وعنوان. تصميمات مختلفة في اللون والشكل،
-      مش قالب واحد بصبغة مختلفة.
-    </p>
+    <span class="eyebrow">نماذج للعرض</span>
+    <h1>عشرة نماذج مواقع عربية</h1>
+    <p>كل نموذج صفحة واحدة بهوية مختلفة، مكتوبة RTL من الأول، بتفتح من الملف مباشرة بدون أي خطوة بناء. الأسماء والأرقام والعناوين أمثلة للعرض.</p>
     <div class="meta">
-      <span>RTL كامل</span>
-      <span>صفحة واحدة لكل موقع</span>
-      <span>بدون خطوات بناء</span>
-      <span>حجز على واتساب</span>
+      <span>10 قطاعات</span><span>HTML + CSS + SVG</span><span>مناسب للموبايل</span><span>بدون خطوط خارجية</span>
     </div>
   </div>
 </header>
 
-<main>
-  <div class="wrap">
+<main class="wrap">
+  <section class="group">
+    <div class="group-head"><h2>الرعاية الصحية</h2><span class="n">4 نماذج</span></div>
     <div class="grid">
-
       <a class="card" href="dental/">
-        <div class="thumb"><img src="dental/img/hero.webp" width="1200" height="900" alt="نموذج موقع عيادة أسنان" loading="lazy" decoding="async"></div>
-        <div class="body">
-          <span class="tag">أسنان · أخضر نعناعي</span>
-          <h2>عيادة بسمة للأسنان</h2>
-          <p>هوية هادية ودودة، مناسبة لعيادات العائلة والأطفال.</p>
-          <span class="go">افتح النموذج</span>
-        </div>
+        <span class="tag">قطاع صحي · أسنان</span>
+        <h3>عيادة أسنان</h3>
+        <p>حجز مواعيد، خدمات علاج وتجميل الأسنان، وفريق بالأدوار.</p>
+        <span class="go">افتح النموذج</span>
       </a>
-
       <a class="card" href="cardio/">
-        <div class="thumb"><img src="cardio/img/monitor.webp" width="1200" height="900" alt="نموذج موقع عيادة قلب" loading="lazy" decoding="async"></div>
-        <div class="body">
-          <span class="tag">قلب · كحلي وأحمر</span>
-          <h2>مركز النبض للقلب</h2>
-          <p>طابع طبي جاد، مع رسم قلب متحرك وخدمات في صفوف مرقمة.</p>
-          <span class="go">افتح النموذج</span>
-        </div>
+        <span class="tag">قطاع صحي · قلب</span>
+        <h3>عيادة قلب</h3>
+        <p>فحوصات القلب والأوعية، ومتابعة الضغط والكوليسترول.</p>
+        <span class="go">افتح النموذج</span>
       </a>
-
       <a class="card" href="cosmetic/">
-        <div class="thumb"><img src="cosmetic/img/room.webp" width="1200" height="900" alt="نموذج موقع عيادة جلدية وتجميل" loading="lazy" decoding="async"></div>
-        <div class="body">
-          <span class="tag">جلدية وتجميل · بيج وبنفسجي</span>
-          <h2>عيادة لمسة</h2>
-          <p>إحساس مجلة: مساحات فاضية، خطوط رفيعة، وصور كبيرة.</p>
-          <span class="go">افتح النموذج</span>
-        </div>
+        <span class="tag">قطاع صحي · جلدية وتجميل</span>
+        <h3>عيادة جلدية وتجميل</h3>
+        <p>جلسات عناية بالبشرة والشعر، وخطة علاج لكل حالة.</p>
+        <span class="go">افتح النموذج</span>
       </a>
-
       <a class="card" href="hospital/">
-        <div class="thumb"><img src="hospital/img/building.webp" width="1200" height="900" alt="نموذج موقع مستشفى" loading="lazy" decoding="async"></div>
-        <div class="body">
-          <span class="tag">مستشفى · أخضر غامق</span>
-          <h2>مستشفى النيل</h2>
-          <p>معلومات كثيرة منظمة: أقسام، مواعيد، طوارئ، وحجز.</p>
-          <span class="go">افتح النموذج</span>
-        </div>
+        <span class="tag">قطاع صحي · مستشفى</span>
+        <h3>مستشفى</h3>
+        <p>أقسام وطوارئ ومعمل وأشعة، ومواعيد زيارة واضحة.</p>
+        <span class="go">افتح النموذج</span>
       </a>
-
     </div>
+  </section>
 
-    <div class="note">
-      <b>ملاحظة عن البيانات:</b> أسماء العيادات وأرقام التليفون والعناوين في النماذج أمثلة للعرض فقط.
-      أرقام واتساب في النماذج أرقام وهمية بالصيغة الصحيحة، والغرض منها تجربة شكل زر الحجز.
-      الصور من Pexels برخصة الاستخدام المجاني، ومصدر كل صورة مكتوب في ملف README.
+  <section class="group">
+    <div class="group-head"><h2>الصناعة</h2><span class="n">3 نماذج</span></div>
+    <div class="grid">
+      <a class="card" href="glass-factory/">
+        <span class="tag">صناعة · زجاج</span>
+        <h3>مصنع زجاج</h3>
+        <p>عبوات وبرطمانات وزجاج مسطح، بطاقة 60 طن يوميًا وفحص لكل دفعة.</p>
+        <span class="go">افتح النموذج</span>
+      </a>
+      <a class="card" href="plastic-factory/">
+        <span class="tag">صناعة · بلاستيك</span>
+        <h3>مصنع بلاستيك</h3>
+        <p>حقن ونفخ وأفلام تغليف، 22 ماكينة وقوالب حسب الطلب.</p>
+        <span class="go">افتح النموذج</span>
+      </a>
+      <a class="card" href="rebar-factory/">
+        <span class="tag">صناعة · حديد تسليح</span>
+        <h3>مصنع حديد تسليح</h3>
+        <p>درجات B400 وB500 وأقطار 8–32 مم، بتقطيع حسب جدول المشروع.</p>
+        <span class="go">افتح النموذج</span>
+      </a>
     </div>
-  </div>
+  </section>
+
+  <section class="group">
+    <div class="group-head"><h2>الأعمال والخدمات</h2><span class="n">3 نماذج</span></div>
+    <div class="grid">
+      <a class="card" href="contractor/">
+        <span class="tag">مقاولات</span>
+        <h3>شركة مقاولات</h3>
+        <p>أعمال مدنية وتشطيبات وبنية تحتية، بجدول زمني وعرض سعر مفصّل.</p>
+        <span class="go">افتح النموذج</span>
+      </a>
+      <a class="card" href="food-trading/">
+        <span class="tag">تجارة وتوزيع غذائي</span>
+        <h3>شركة تجارية وتوزيع</h3>
+        <p>توريد منتجات غذائية بالجملة، مخازن مبردة وتغطية 12 محافظة.</p>
+        <span class="go">افتح النموذج</span>
+      </a>
+      <a class="card" href="accounting/">
+        <span class="tag">خدمات مهنية · محاسبة</span>
+        <h3>مكتب محاسب قانوني</h3>
+        <p>مراجعة حسابات وإقرارات ضريبية وتأسيس شركات، بسعر ثابت.</p>
+        <span class="go">افتح النموذج</span>
+      </a>
+    </div>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap foot-in">
-    <span>نماذج تصميم مواقع · ٢٠٢٦</span>
-    <span><a href="https://github.com/goeva1001-cpu" target="_blank" rel="noopener">goeva1001-cpu</a></span>
-  </div>
+  <div class="wrap"><span>عشرة نماذج للعرض — كل البيانات تجريبية</span><span>الصور من Pexels</span></div>
 </footer>
-
 </body>
 </html>
