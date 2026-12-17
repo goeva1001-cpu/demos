@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<!--
+  نموذج تصميم لموقع عيادة قلب.
+  كل البيانات (الاسم، الرقم، العنوان، المواعيد) أمثلة للعرض فقط.
+  الرقم 0101 000 0000 رقم وهمي — استبدله برقم العيادة قبل أي استخدام حقيقي.
+  الصور من Pexels برخصة الاستخدام المجاني — التفاصيل في README المستودع.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مركز النبض للقلب | الدقي</title>
+<meta name="description" content="عيادة قلب في الدقي: كشف، رسم قلب، إيكو، هولتر، ومتابعة الضغط والكوليسترول بشرح واضح لكل نتيجة.">
+<meta name="theme-color" content="#0d1f38">
+<style>
+  :root{
+    --ink:#0a1424;
+    --navy:#0d1f38;
+    --navy-2:#132c4c;
+    --paper:#f6f8fb;
+    --white:#ffffff;
+    --red:#c1121f;
+    --red-dark:#960d18;
+    --steel:#5b6b82;
+    --line:#dde4ee;
+    --font:"Noto Kufi Arabic","Dubai","Segoe UI",Tahoma,system-ui,sans-serif;
+    --serif:"Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif;
+    --r:6px;
+    --shadow:0 1px 0 rgba(10,20,36,.06), 0 18px 40px -30px rgba(10,20,36,.55);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--font);font-size:16px;line-height:1.8;
+    -webkit-text-size-adjust:100%;
+  }
+  h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:800}
+  h1{font-size:clamp(1.9rem,6vw,3.35rem);line-height:1.25}
+  h2{font-size:clamp(1.45rem,4vw,2.25rem)}
+  h3{font-size:1.06rem;font-weight:700}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  ul{margin:0;padding:0;list-style:none}
+  img{max-width:100%;display:block}
+  .wrap{width:min(1140px,100% - 2.2rem);margin-inline:auto}
+  .section{padding-block:clamp(2.8rem,7vw,5rem)}
+  .kicker{
+    display:inline-flex;align-items:center;gap:.55rem;font-size:.8rem;font-weight:700;
+    color:var(--red);text-transform:none;
+  }
+  .kicker::before{content:"";width:26px;height:2px;background:var(--red);display:block}
+  .lead{font-size:1.06rem;color:var(--steel);max-width:60ch;line-height:1.95}
+
+  /* header */
+  .top{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff}
+  .top-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.65rem}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.02rem;color:#fff}
+  .brand small{display:block;font-weight:500;font-size:.7rem;color:#9db0c9}
+  .brand svg{width:36px;height:36px;flex:0 0 auto}
+  .nav{display:none;gap:1.5rem;font-size:.92rem;color:#c3d2e4}
+  .nav a:hover{color:#fff}
+  a.top-cta{display:none}
+  .burger{display:inline-flex;align-items:center;gap:.4rem;background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:var(--r);padding:.45rem .7rem;font:inherit;font-size:.82rem;cursor:pointer}
+  .mnav{display:none;background:var(--navy-2);border-top:1px solid rgba(255,255,255,.1)}
+  .mnav.open{display:block}
+  .mnav a{display:block;padding:.85rem 1.1rem;color:#dbe6f3;border-bottom:1px solid rgba(255,255,255,.07);font-size:.94rem}
+  .ecg-strip{display:block;width:100%;height:26px;background:var(--navy)}
+  .ecg-strip path{stroke:#c1121f;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:1200;stroke-dashoffset:0;animation:trace 6s linear infinite}
+  @keyframes trace{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;
+    padding:.8rem 1.3rem;border-radius:var(--r);font-weight:700;font-size:.97rem;border:1px solid transparent;cursor:pointer}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red-dark)}
+  .btn-line{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+  .btn-line:hover{border-color:#fff}
+  .btn-dark{background:var(--navy);color:#fff}
+  .btn-dark:hover{background:var(--navy-2)}
+
+  /* hero */
+  .hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset-inline-end:-140px;top:-140px;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(193,18,31,.35),rgba(193,18,31,0) 70%);
+  }
+  .hero-in{position:relative;display:grid;gap:2rem;padding-block:clamp(2rem,5vw,3.5rem)}
+  .hero h1{color:#fff;margin-block:1rem .9rem}
+  .hero h1 span{color:#ff8f97}
+  .hero .lead{color:#b8c8dc;max-width:52ch}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+  .quick{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
+  .quick li{
+    font-size:.8rem;color:#c9d8e9;border:1px solid rgba(255,255,255,.18);border-radius:999px;
+    padding:.3rem .75rem;background:rgba(255,255,255,.04)
+  }
+  .hero-media{position:relative}
+  .hero-media img{
+    width:100%;height:clamp(240px,52vw,420px);object-fit:cover;border-radius:var(--r);
+    border:1px solid rgba(255,255,255,.16);
+  }
+  .hero-media figcaption{
+    position:absolute;bottom:0;inset-inline-start:0;background:rgba(10,20,36,.92);
+    border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:.55rem .8rem;font-size:.78rem;color:#c9d8e9;
+    max-width:230px;line-height:1.6;margin:.6rem;
+  }
+  .hero-media figcaption strong{color:#fff;display:block;font-size:.85rem;margin-bottom:.1rem}
+
+  /* services rows */
+  .rows{display:grid;gap:0;border-top:1px solid var(--line);margin-top:2rem}
+  .row{
+    display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start;
+    padding-block:1.15rem;border-bottom:1px solid var(--line);
+  }
+  .row-num{
+    width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;
+    display:grid;place-items:center;font-size:.78rem;font-weight:800;color:var(--red);
+  }
+  .row h3{margin-bottom:.15rem}
+  .row p{color:var(--steel);font-size:.94rem}
+
+  /* photo band */
+  .band{position:relative;color:#fff;isolation:isolate}
+  .band img{width:100%;height:clamp(260px,46vw,420px);object-fit:cover}
+  .band::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(10,20,36,.94),rgba(10,20,36,.55) 58%,rgba(10,20,36,.18));z-index:1}
+  .band-in{position:absolute;inset:0;z-index:2;display:flex;align-items:center}
+  .band-txt{max-width:44ch}
+  .band-txt p{color:#c6d5e6;margin-top:.7rem;font-size:.98rem}
+  .band-txt h2{color:#fff}
+
+  /* why */
+  .why-grid{display:grid;gap:1.1rem;margin-top:2rem}
+  .why-item{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.25rem 1.2rem;
+    border-inline-start:3px solid var(--red);
+  }
+  .why-item h3{margin-bottom:.3rem}
+  .why-item p{color:var(--steel);font-size:.93rem}
+
+  /* team */
+  .team{display:grid;gap:1rem;margin-top:2rem}
+  .member{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.2rem;display:flex;gap:.9rem}
+  .mono{
+    width:54px;height:54px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+    background:var(--navy);color:#fff;font-weight:800;font-size:.95rem;position:relative;
+  }
+  .mono::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(193,18,31,.45)}
+  .member h3{font-size:1rem;margin-bottom:.15rem}
+  .member p{color:var(--steel);font-size:.88rem}
+  .team-note{margin-top:1rem;font-size:.82rem;color:var(--steel)}
+
+  /* booking */
+  .booking{
+    background:linear-gradient(120deg,var(--red-dark),var(--red) 65%,#d92835);
+    color:#fff;border-radius:var(--r);padding:clamp(1.5rem,5vw,2.6rem);
+    display:grid;gap:1.3rem;position:relative;overflow:hidden
+  }
+  .booking::after{
+    content:"";position:absolute;inset-inline-start:-40px;bottom:-60px;width:200px;height:200px;
+    border-radius:50%;border:22px solid rgba(255,255,255,.1)
+  }
+  .booking h2{color:#fff}
+  .booking p{color:rgba(255,255,255,.92);margin-top:.6rem;max-width:50ch;font-size:.97rem}
+  .booking .btn-red{background:#fff;color:var(--red-dark)}
+  .booking .btn-red:hover{background:#fff5f5}
+  .booking small{color:rgba(255,255,255,.85);font-size:.8rem}
+
+  /* contact */
+  .contact{display:grid;gap:1rem}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.3rem}
+  .panel h3{display:flex;gap:.5rem;align-items:center;margin-bottom:.9rem;font-size:1rem}
+  .panel h3 svg{width:18px;height:18px;color:var(--red);flex:0 0 auto}
+  .hours{width:100%;border-collapse:collapse;font-size:.92rem}
+  .hours th{text-align:right;font-weight:600;color:var(--steel);padding-block:.45rem;border-bottom:1px solid var(--line)}
+  .hours td{padding-block:.5rem;border-bottom:1px solid var(--line);color:var(--steel)}
+  .hours td:last-child{text-align:left;color:var(--ink);font-weight:700;direction:ltr}
+  .hours tr:last-child td{border-bottom:0}
+  .addr{color:var(--steel);line-height:2}
+  .addr strong{color:var(--ink)}
+  .tel{display:inline-block;font-weight:800;font-size:1.2rem;direction:ltr;margin-block:.6rem;color:var(--navy)}
+  .map{margin-top:.9rem;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#eef2f8}
+
+  /* footer */
+  footer{background:var(--navy);color:#9db0c9;padding-block:2.4rem 1.4rem;margin-top:clamp(2rem,6vw,3.5rem)}
+  .fgrid{display:grid;gap:1.5rem}
+  .fbrand{display:flex;align-items:center;gap:.55rem;color:#fff;font-weight:800;margin-bottom:.6rem}
+  .fbrand svg{width:32px;height:32px}
+  footer p,footer li{font-size:.87rem;line-height:2}
+  footer h4{color:#fff;font-size:.9rem;margin-bottom:.5rem;font-weight:700}
+  footer a:hover{color:#fff}
+  .fbottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.6rem;padding-top:1rem;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;font-size:.76rem;color:#7d90a8}
+
+  @media (min-width:680px){
+    .why-grid{grid-template-columns:repeat(2,1fr)}
+    .team{grid-template-columns:repeat(2,1fr)}
+    .rows{grid-template-columns:1fr 1fr;column-gap:2.5rem}
+    .contact{grid-template-columns:1fr 1fr}
+  }
+  @media (min-width:960px){
+    .nav{display:flex}
+    a.top-cta{display:inline-flex}
+    .burger{display:none}
+    .mnav{display:none !important}
+    .hero-in{grid-template-columns:1.02fr .98fr;align-items:center;gap:2.5rem}
+    .why-grid{grid-template-columns:repeat(4,1fr)}
+    .fgrid{grid-template-columns:1.5fr 1fr 1fr}
+    .booking{grid-template-columns:1.4fr auto;align-items:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .ecg-strip path{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="9" fill="#132c4c"/>
+        <path d="M6 22h6l2.5-7 3.5 14 3-9 2 4h11" fill="none" stroke="#ff5a67" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>مركز النبض
+        <small>عيادة القلب · الدقي</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="التنقل">
+      <a href="#services">الخدمات</a>
+      <a href="#why">ليه إحنا</a>
+      <a href="#team">الفريق</a>
+      <a href="#contact">المواعيد</a>
+    </nav>
+
+    <a class="btn btn-red top-cta" href="https://wa.me/201010000000?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D9%8A%20%D9%85%D8%B1%D9%83%D8%B2%20%D8%A7%D9%84%D9%86%D8%A8%D8%B6" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.6.7c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.3 7.3 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2 0 1.3.9 2.5 1 2.7.1.2 1.6 2.6 4 3.5 2 .8 2.4.7 2.9.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
+      احجز موعد
+    </a>
+
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      القائمة
+    </button>
+  </div>
+  <svg class="ecg-strip" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 13h140l9-7 8 15 9-19 9 23 7-12h120l9-5 8 11 9-15 9 19 7-10h130l9-6 8 13 9-17 9 21 7-11h150l9-6 8 12 9-16 9 20 7-10h160"/>
+  </svg>
+  <nav class="mnav" id="mnav" aria-label="تنقل الموبايل">
+    <a href="#services">الخدمات</a>
+    <a href="#why">ليه إحنا</a>
+    <a href="#team">الفريق</a>
+    <a href="#booking">احجز موعد</a>
+    <a href="#contact">المواعيد والعنوان</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="kicker">عيادة قلب · الدقي</span>
+        <h1>متابعة دقيقة لقلبك،<br><span>من أول تخطيط</span></h1>
+        <p class="lead">
+          عيادة قلب للكبار: كشف، رسم قلب، إيكو، ومتابعة الضغط والكوليسترول.
+          بنشرحلك النتيجة بالورقة قدامك، ونقولك إيه اللي محتاج متابعة وإيه اللي مش مستعجل.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-red" href="https://wa.me/201010000000?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%83%D8%B4%D9%81%20%D9%82%D9%84%D8%A8" target="_blank" rel="noopener">احجز كشف على واتساب</a>
+          <a class="btn btn-line" href="#services">الخدمات والتخطيط</a>
+        </div>
+        <ul class="quick">
+          <li>كشف وتاريخ مرضي كامل</li>
+          <li>رسم قلب في نفس الزيارة</li>
+          <li>إيكو بجهاز حديث</li>
+        </ul>
+      </div>
+
+      <figure class="hero-media" style="margin:0">
+        <img src="img/monitor.webp" width="1200" height="900" alt="جهاز مراقبة معدل ضربات القلب في غرفة العيادة" fetchpriority="high" decoding="async">
+        <figcaption>
+          <strong>كل زيارة بتبدأ بقياس</strong>
+          ضغط، نبض، ورسم قلب لو الحالة محتاجة.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <span class="kicker">الخدمات</span>
+      <h2 style="margin-top:.6rem">إيه اللي بنعمله في العيادة</h2>
+      <p class="lead" style="margin-top:.7rem">من الكشف الأولي لحد المتابعة الدورية للحالات المزمنة.</p>
+
+      <div class="rows">
+        <div class="row">
+          <span class="row-num">١</span>
+          <div>
+            <h3>كشف قلب وتقييم أولي</h3>
+            <p>سماع القلب، قياس الضغط والنبض، ومراجعة التاريخ المرضي والأدوية.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="row-num">٢</span>
+          <div>
+            <h3>رسم قلب (ECG)</h3>
+            <p>تخطيط كهربية القلب في العيادة، والنتيجة تتقرأ وتتشرح في نفس الزيارة.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="row-num">٣</span>
+          <div>
+            <h3>إيكو على القلب</h3>
+            <p>موجات صوتية لتقييم عضلة القلب والصمامات، بجهاز حديث وتقرير مكتوب.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="row-num">٤</span>
+          <div>
+            <h3>هولتر ٢٤ ساعة</h3>
+            <p>تسجيل النبض على مدار اليوم لضربات القلب المتقطعة أو الخفقان.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="row-num">٥</span>
+          <div>
+            <h3>متابعة الضغط</h3>
+            <p>خطة متابعة شهرية، وقراءة سليمة للقياسات اللي بتقيسها في البيت.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="row-num">٦</span>
+          <div>
+            <h3>الكوليسترول والدهون</h3>
+            <p>مراجعة التحاليل ووضع خطة غذاء ودواء مناسبة للحالة.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <img src="img/room.webp" width="1200" height="900" alt="غرفة فحص القلب والأجهزة داخل العيادة" loading="lazy" decoding="async">
+    <div class="band-in">
+      <div class="wrap">
+        <div class="band-txt">
+          <h2>النتيجة بتتشرح، مش بتتسلّم</h2>
+          <p>بنقعد معاك على الرسم والتقرير، ونوضح كل رقم معناه إيه، وإيه الخطوة الجاية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="wrap">
+      <span class="kicker">ليه إحنا</span>
+      <h2 style="margin-top:.6rem">أربع حاجات بتفرق في عيادة القلب</h2>
+      <div class="why-grid">
+        <div class="why-item">
+          <h3>وقت كافي للكشف</h3>
+          <p>ميعاد محجوز بعدد محدود، عشان الكشف ياخد وقته والكلام ميتقطعش.</p>
+        </div>
+        <div class="why-item">
+          <h3>أجهزة في نفس المكان</h3>
+          <p>الرسم والإيكو في العيادة، مش محتاج تلف بين مراكز وتحجز تاني.</p>
+        </div>
+        <div class="why-item">
+          <h3>متابعة بالملف</h3>
+          <p>كل زيارة بتتسجل، فتقدر تشوف تطور الضغط والنتائج مع الوقت.</p>
+        </div>
+        <div class="why-item">
+          <h3>تحويل واضح لو محتاج</h3>
+          <p>لو الحالة محتاجة قسطرة أو تدخل، بنشرح الخيارات ونكتب تحويل بالمطلوب.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="team" style="padding-top:0">
+    <div class="wrap">
+      <span class="kicker">الفريق</span>
+      <h2 style="margin-top:.6rem">مين هتشوفه في العيادة</h2>
+      <div class="team">
+        <article class="member">
+          <div class="mono" aria-hidden="true">قلب</div>
+          <div>
+            <h3>أخصائي أمراض القلب</h3>
+            <p>الكشف، التشخيص، ووضع خطة العلاج والمتابعة.</p>
+          </div>
+        </article>
+        <article class="member">
+          <div class="mono" aria-hidden="true">تخطيط</div>
+          <div>
+            <h3>فني تخطيط وإيكو</h3>
+            <p>عمل رسم القلب والإيكو وتجهيز التقارير.</p>
+          </div>
+        </article>
+        <article class="member">
+          <div class="mono" aria-hidden="true">متابعة</div>
+          <div>
+            <h3>طبيب متابعة الضغط</h3>
+            <p>متابعة الحالات المزمنة والقراءات المنزلية.</p>
+          </div>
+        </article>
+        <article class="member">
+          <div class="mono" aria-hidden="true">تمريض</div>
+          <div>
+            <h3>فريق التمريض</h3>
+            <p>القياسات الأولية، الاستقبال، وتنظيم المواعيد.</p>
+          </div>
+        </article>
+      </div>
+      <p class="team-note">الأدوار عامة للعرض. في النسخة النهائية بيتحط اسم وصورة كل عضو من فريق العيادة.</p>
+    </div>
+  </section>
+
+  <section class="section" id="booking" style="padding-block:0">
+    <div class="wrap">
+      <div class="booking">
+        <div>
+          <h2>احجز كشف قلب</h2>
+          <p>ابعت على واتساب: الاسم، السن، والشكوى الأساسية (ضغط، خفقان، متابعة، أو تحاليل).
+            وهنرد عليك بأقرب ميعاد.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1.2rem">
+            <a class="btn btn-red" href="https://wa.me/201010000000?text=%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%20%0A%D8%A7%D9%84%D8%B3%D9%86%3A%20%0A%D8%A7%D9%84%D8%B4%D9%83%D9%88%D9%89%3A%20" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.6.7c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.3 7.3 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2 0 1.3.9 2.5 1 2.7.1.2 1.6 2.6 4 3.5 2 .8 2.4.7 2.9.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
+              ابدأ المحادثة
+            </a>
+            <small>ألم شديد في الصدر أو ضيق نفس مفاجئ؟ اتصل بالإسعاف فورًا، مش موعد عيادة.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <span class="kicker">المواعيد والعنوان</span>
+      <h2 style="margin-top:.6rem">تلاقينا فين وإمتى</h2>
+      <div class="contact" style="margin-top:1.6rem">
+        <div class="panel">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            مواعيد العمل
+          </h3>
+          <table class="hours">
+            <tbody>
+              <tr><td>السبت – الخميس</td><td>11:00 – 20:00</td></tr>
+              <tr><td>الجمعة</td><td>مغلق</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:.9rem;font-size:.85rem;color:var(--steel)">
+            الإيكو والهولتر بيحتاجوا حجز مسبق. الحالات اللي محتاجة رسم قلب عاجل بتتاخد في نفس اليوم لو فيه مكان.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-5.4-7-11a7 7 0 1 1 14 0c0 5.6-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            العنوان والتواصل
+          </h3>
+          <p class="addr">
+            <strong>٢٧ شارع المثال</strong><br>
+            الدور الثالث، مدخل المصعد<br>
+            الدقي، الجيزة
+          </p>
+          <a class="tel" href="tel:+201010000000" dir="ltr">+20 101 000 0000</a>
+          <div class="map" aria-hidden="true">
+            <svg viewBox="0 0 400 150" style="width:100%;height:auto;display:block">
+              <rect width="400" height="150" fill="#eef2f8"/>
+              <g stroke="#d5deea" stroke-width="9" fill="none">
+                <path d="M-10 60h420"/><path d="M-10 120h420"/><path d="M120 -10v170"/><path d="M290 -10v170"/>
+              </g>
+              <g stroke="#fff" stroke-width="2" stroke-dasharray="7 9" fill="none" opacity=".9">
+                <path d="M-10 60h420"/><path d="M290 -10v170"/>
+              </g>
+              <circle cx="290" cy="60" r="8" fill="#c1121f"/>
+              <circle cx="290" cy="60" r="16" fill="#c1121f" opacity=".16"/>
+              <text x="290" y="42" text-anchor="middle" font-family="Tahoma,sans-serif" font-size="12" fill="#960d18">العيادة</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="fbrand">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="1" y="1" width="38" height="38" rx="9" fill="#132c4c"/>
+            <path d="M6 22h6l2.5-7 3.5 14 3-9 2 4h11" fill="none" stroke="#ff5a67" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          مركز النبض
+        </div>
+        <p>عيادة قلب في الدقي: كشف، رسم قلب، إيكو، هولتر، ومتابعة الضغط والكوليسترول.</p>
+      </div>
+      <div>
+        <h4>روابط</h4>
+        <ul>
+          <li><a href="#services">الخدمات</a></li>
+          <li><a href="#why">ليه إحنا</a></li>
+          <li><a href="#team">الفريق</a></li>
+          <li><a href="#booking">احجز موعد</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="tel:+201010000000" dir="ltr">+20 101 000 0000</a></li>
+          <li><a href="https://wa.me/201010000000" target="_blank" rel="noopener">واتساب العيادة</a></li>
+          <li>٢٧ شارع المثال، الدقي</li>
+          <li>السبت – الخميس · 11:00 – 20:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© <span id="yr">2026</span> مركز النبض. كل الحقوق محفوظة.</span>
+      <span>تصميم الموقع بواسطة <a href="https://github.com/goeva1001-cpu" target="_blank" rel="noopener">goeva1001-cpu</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var b=document.querySelector('.burger'), n=document.getElementById('mnav');
+    if(b&&n){
+      b.addEventListener('click',function(){
+        var o=n.classList.toggle('open');
+        b.setAttribute('aria-expanded', o?'true':'false');
+      });
+      n.addEventListener('click',function(e){
+        if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false');}
+      });
+    }
+    var y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
