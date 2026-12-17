@@ -1,0 +1,53 @@
+# نماذج مواقع عيادات ومستشفى
+
+أربعة نماذج صفحات عربية (RTL) لعيادات ومستشفى، كل واحد في مجلد مستقل ومعه `index.html` في جذر المجلد. الصفحة الرئيسية في الجذر بتوصل للأربعة.
+
+| المجلد | النموذج | الرابط |
+| --- | --- | --- |
+| `dental/` | عيادة أسنان | https://goeva1001-cpu.github.io/clinic-sites/dental/ |
+| `cardio/` | عيادة قلب | https://goeva1001-cpu.github.io/clinic-sites/cardio/ |
+| `cosmetic/` | عيادة جلدية وتجميل | https://goeva1001-cpu.github.io/clinic-sites/cosmetic/ |
+| `hospital/` | مستشفى | https://goeva1001-cpu.github.io/clinic-sites/hospital/ |
+
+## إيه الموجود في كل نموذج
+
+هيرو يشرح العيادة ومين بتخدم، خدمات في كروت أو صفوف، بلوك «ليه إحنا»، فريق بالأدوار، زر حجز على واتساب، مواعيد العمل، العنوان والتليفون، وفوتر.
+
+- HTML + CSS + SVG مكتوبين بالإيد، مفيش إطار عمل ولا خطوة بناء.
+- مفيش أي خط خارجي (لا Google Fonts ولا مكتبات CDN) — الصفحة بتفتح من الملف نفسه.
+- الصور محفوظة جوه المستودع، مش مربوطة من موقع تاني، ومقاسها مناسب للخانة وبتتحمل بـ `loading="lazy"` لما تكون تحت أول شاشة.
+
+## البيانات أمثلة للعرض
+
+أسماء العيادات، أرقام التليفون، العناوين، والمواعيد كلها أمثلة. أرقام واتساب أرقام وهمية بالصيغة الصحيحة (`+20 1xx 000 0000`) عشان تجربة زر الحجز تشتغل. قبل أي استخدام حقيقي لازم تتبدل ببيانات العيادة الحقيقية.
+
+الفريق مكتوب بالأدوار بس (طبيب أسنان عام، أخصائي تقويم، …) بدون أسماء أو صور أشخاص، ومفيش أي شهادات أو سنوات خبرة مكتوبة كأنها حقيقية.
+
+## مصادر الصور
+
+كل الصور من [Pexels](https://www.pexels.com/license/) — رخصة Pexels بتسمح بالاستخدام المجاني التجاري وغير التجاري بدون إلزام بالإسناد. الصور محفوظة محليًا بعد قصها وتحويلها إلى WebP بجودة 72، والمقاس 1200×900.
+
+| الملف | الصورة الأصلية | المصور |
+| --- | --- | --- |
+| `dental/img/hero.webp` | https://www.pexels.com/photo/blue-and-white-dental-chair-6809634/ | Pavel Danilyuk |
+| `dental/img/chair.webp` | https://www.pexels.com/photo/interior-of-a-dentist-office-7422520/ | Emeric Kalil |
+| `dental/img/tools.webp` | https://www.pexels.com/photo/medical-tools-placed-on-tray-in-modern-clinic-3884085/ | Andrea Piacquadio |
+| `cardio/img/monitor.webp` | https://www.pexels.com/photo/ecg-monitor-in-hospital-5875565/ | Dalila Dalprat |
+| `cardio/img/room.webp` | https://www.pexels.com/photo/medical-equipment-inside-a-room-4421501/ | Anna Shvets |
+| `cardio/img/desk.webp` | https://www.pexels.com/photo/stethoscope-and-notebook-on-desk-5407238/ | Tima Miroshnichenko |
+| `cosmetic/img/room.webp` | https://www.pexels.com/photo/new-treatment-room-16571739/ | Yusuf Çelik |
+| `cosmetic/img/products.webp` | https://www.pexels.com/photo/elegant-flatlay-of-artisan-skincare-products-32565190/ | Daniel & Hannah Snipes |
+| `cosmetic/img/treatment.webp` | https://www.pexels.com/photo/professional-facial-treatment-in-spa-setting-30809950/ | Mochammad Algi |
+| `hospital/img/building.webp` | https://www.pexels.com/photo/modern-building-of-hospital-19447467/ | Mehmet Turgut Kirkgoz |
+| `hospital/img/corridor.webp` | https://www.pexels.com/photo/empty-long-corridor-of-modern-hospital-4094199/ | Sandy Torchon |
+| `hospital/img/equipment.webp` | https://www.pexels.com/photo/equipment-at-hospital-13697732/ | Jonathan Borba |
+
+صور المرافق والأجهزة والديكور بس. مفيش صور أشخاص مستخدمة كأعضاء فريق، ومفيش صورة حد موضوعة تحت اسم طبيب.
+
+## تشغيل محلي
+
+افتح `index.html` في المتصفح، أو:
+
+```bash
+python3 -m http.server 8000
+```
