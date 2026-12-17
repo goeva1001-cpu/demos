@@ -35,7 +35,7 @@
 | `cardio/img/monitor.webp` | https://www.pexels.com/photo/ecg-monitor-in-hospital-5875565/ | Dalila Dalprat |
 | `cardio/img/room.webp` | https://www.pexels.com/photo/medical-equipment-inside-a-room-4421501/ | Anna Shvets |
 | `cardio/img/desk.webp` | https://www.pexels.com/photo/stethoscope-and-notebook-on-desk-5407238/ | Tima Miroshnichenko |
-| `cosmetic/img/room.webp` | https://www.pexels.com/photo/new-treatment-room-16571739/ | Yusuf Çelik |
+| `cosmetic/img/clinic-room.webp` | https://www.pexels.com/photo/new-treatment-room-16571739/ | Yusuf Çelik |
 | `cosmetic/img/products.webp` | https://www.pexels.com/photo/elegant-flatlay-of-artisan-skincare-products-32565190/ | Daniel & Hannah Snipes |
 | `cosmetic/img/treatment.webp` | https://www.pexels.com/photo/professional-facial-treatment-in-spa-setting-30809950/ | Mochammad Algi |
 | `hospital/img/building.webp` | https://www.pexels.com/photo/modern-building-of-hospital-19447467/ | Mehmet Turgut Kirkgoz |
