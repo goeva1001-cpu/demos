@@ -4,10 +4,10 @@
 
 | المجلد | النموذج | الرابط |
 | --- | --- | --- |
-| `dental/` | عيادة أسنان | https://goeva1001-cpu.github.io/clinic-sites/dental/ |
-| `cardio/` | عيادة قلب | https://goeva1001-cpu.github.io/clinic-sites/cardio/ |
-| `cosmetic/` | عيادة جلدية وتجميل | https://goeva1001-cpu.github.io/clinic-sites/cosmetic/ |
-| `hospital/` | مستشفى | https://goeva1001-cpu.github.io/clinic-sites/hospital/ |
+| `dental/` | عيادة أسنان | https://goeva1001-cpu.github.io/demos/dental/ |
+| `cardio/` | عيادة قلب | https://goeva1001-cpu.github.io/demos/cardio/ |
+| `cosmetic/` | عيادة جلدية وتجميل | https://goeva1001-cpu.github.io/demos/cosmetic/ |
+| `hospital/` | مستشفى | https://goeva1001-cpu.github.io/demos/hospital/ |
 
 ## إيه الموجود في كل نموذج
 
@@ -51,3 +51,35 @@
 ```bash
 python3 -m http.server 8000
 ```
+
+## النماذج الستة الجديدة
+
+ستة نماذج لشركات ومصانع، كل واحد في مجلد مستقل، وكلهم متسجلين في الصفحة الرئيسية مع القطاع.
+
+| المجلد | النموذج | الرابط |
+| --- | --- | --- |
+| `contractor/` | شركة مقاولات | https://goeva1001-cpu.github.io/demos/contractor/ |
+| `food-trading/` | شركة تجارية وتوزيع منتجات غذائية | https://goeva1001-cpu.github.io/demos/food-trading/ |
+| `accounting/` | مكتب محاسب قانوني | https://goeva1001-cpu.github.io/demos/accounting/ |
+| `glass-factory/` | مصنع زجاج | https://goeva1001-cpu.github.io/demos/glass-factory/ |
+| `plastic-factory/` | مصنع بلاستيك | https://goeva1001-cpu.github.io/demos/plastic-factory/ |
+| `rebar-factory/` | مصنع حديد تسليح | https://goeva1001-cpu.github.io/demos/rebar-factory/ |
+
+### مصادر صور النماذج الستة
+
+كلها من Pexels، والترخيص بيسمح بالاستخدام التجاري المجاني. الصور محفوظة جوه المستودع، مش مربوطة من Pexels.
+
+| الملف | المصدر | المصور |
+| --- | --- | --- |
+| `contractor/img/cranes.webp` | https://www.pexels.com/photo/13721959/ | Andreas Ebner |
+| `contractor/img/interior.webp` | https://www.pexels.com/photo/12233662/ | YIMING TANG |
+| `food-trading/img/boxes.webp` | https://www.pexels.com/photo/11678431/ | Mark Stebnicki |
+| `food-trading/img/warehouse.webp` | https://www.pexels.com/photo/39351202/ | Galib Rahman Nadim |
+| `accounting/img/workspace.webp` | https://www.pexels.com/photo/6694492/ | Tima Miroshnichenko |
+| `accounting/img/desk.webp` | https://www.pexels.com/photo/33175669/ | Bia Limova |
+| `glass-factory/img/line.webp` | https://www.pexels.com/photo/36423811/ | Keegan Checks |
+| `glass-factory/img/bottles.webp` | https://www.pexels.com/photo/36423822/ | Keegan Checks |
+| `plastic-factory/img/molds.webp` | https://www.pexels.com/photo/7221088/ | cottonbro studio |
+| `plastic-factory/img/facility.webp` | https://www.pexels.com/photo/34221997/ | Freek Wolsink |
+| `rebar-factory/img/grid.webp` | https://www.pexels.com/photo/39193533/ | NEOSiAM 18+ |
+| `rebar-factory/img/site.webp` | https://www.pexels.com/photo/38520003/ | Vadym Alyekseyenko |
