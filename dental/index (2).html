@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<!--
+  نموذج تصميم لموقع عيادة أسنان.
+  كل البيانات (الاسم، الرقم، العنوان، المواعيد) أمثلة للعرض فقط.
+  الرقم 0100 000 0000 رقم وهمي — استبدله برقم العيادة قبل أي استخدام حقيقي.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيادة بسمة للأسنان | المعادي</title>
+<meta name="description" content="عيادة أسنان للعائلة في المعادي: كشف، حشو، علاج جذور، تقويم، وتجميل. مواعيد واضحة وشرح قبل أي خطوة.">
+<meta name="theme-color" content="#0f766e">
+<style>
+  :root{
+    --ink:#0a2b2a;
+    --ink-2:#3c5d5b;
+    --mint:#0f766e;
+    --mint-dark:#0a5a54;
+    --mint-tint:#e7f4f1;
+    --paper:#fbfdfc;
+    --line:#d7e7e3;
+    --sun:#e8a33d;
+    --r-lg:22px;
+    --r-md:14px;
+    --shadow:0 1px 2px rgba(10,43,42,.05), 0 12px 30px -18px rgba(10,43,42,.35);
+    --font:"Segoe UI","Noto Kufi Arabic","Dubai",Tahoma,"Geeza Pro",system-ui,sans-serif;
+    --step-0:16.5px;
+    --step-1:1.13rem;
+    --step-2:1.4rem;
+    --step-3:1.85rem;
+    --step-4:2.35rem;
+    --step-5:3.1rem;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font);
+    font-size:var(--step-0);
+    line-height:1.75;
+    -webkit-text-size-adjust:100%;
+  }
+  h1,h2,h3,h4{margin:0;line-height:1.3;font-weight:700}
+  h1{font-size:clamp(2rem,6.5vw,var(--step-5))}
+  h2{font-size:clamp(1.5rem,4.2vw,var(--step-3))}
+  h3{font-size:var(--step-1)}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  ul{margin:0;padding:0;list-style:none}
+  img,svg{max-width:100%}
+  .wrap{width:min(1120px,100% - 2.2rem);margin-inline:auto}
+  .section{padding-block:clamp(3rem,8vw,5.5rem)}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-size:.8rem;color:var(--mint-dark);
+    background:var(--mint-tint);border:1px solid var(--line);
+    padding:.35rem .8rem;border-radius:999px;font-weight:600;
+  }
+  .lead{font-size:var(--step-1);color:var(--ink-2);max-width:56ch}
+
+  /* ---------- header ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    background:rgba(251,253,252,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding-block:.7rem}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.05rem}
+  .brand small{display:block;font-weight:500;font-size:.72rem;color:var(--ink-2)}
+  .brand-mark{width:38px;height:38px;flex:0 0 auto}
+  .nav{display:none;gap:1.4rem;font-size:.95rem;color:var(--ink-2)}
+  .nav a:hover{color:var(--mint-dark)}
+  a.topbar-cta{display:none}
+  .menu-toggle{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45rem .8rem;font:inherit;font-size:.85rem;color:var(--ink);cursor:pointer}
+  .mobile-nav{display:none;border-top:1px solid var(--line);background:#fff}
+  .mobile-nav.is-open{display:block}
+  .mobile-nav a{display:block;padding:.8rem 1.1rem;border-bottom:1px solid var(--line);font-size:.95rem}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    padding:.85rem 1.35rem;border-radius:999px;font-weight:700;font-size:.98rem;
+    border:1px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease;
+    min-height:48px;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-wa{background:var(--mint);color:#fff;box-shadow:0 10px 22px -14px rgba(15,118,110,.9)}
+  .btn-wa:hover{background:var(--mint-dark)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--mint)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding-block:clamp(2.2rem,6vw,4rem) clamp(2rem,5vw,3.5rem)}
+  .hero::before{
+    content:"";position:absolute;inset-inline-start:-20%;top:-30%;
+    width:70vw;height:70vw;max-width:640px;max-height:640px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#dff0ec 0%,rgba(223,240,236,0) 70%);
+    z-index:0;
+  }
+  .hero-in{position:relative;z-index:1;display:grid;gap:2rem;align-items:center}
+  .hero h1{margin-block:.9rem .9rem}
+  .hero h1 em{
+    font-style:normal;color:var(--mint-dark);
+    background-image:linear-gradient(180deg,transparent 60%,rgba(232,163,61,.42) 60%,rgba(232,163,61,.42) 92%,transparent 92%);
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-block:1.6rem 1.4rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+  .chip{
+    font-size:.82rem;color:var(--ink-2);background:#fff;border:1px solid var(--line);
+    padding:.35rem .7rem;border-radius:999px;display:inline-flex;gap:.4rem;align-items:center;
+  }
+  .chip svg{width:15px;height:15px;flex:0 0 auto;color:var(--mint)}
+  .hero-art{position:relative;display:grid;place-items:center}
+  .hero-photo{
+    width:100%;height:clamp(300px,62vw,470px);object-fit:cover;object-position:center 45%;
+    border-radius:var(--r-lg);box-shadow:0 30px 60px -40px rgba(10,43,42,.7);
+  }
+  .hero-card{
+    position:absolute;bottom:1rem;inset-inline-start:1rem;background:#fff;border:1px solid var(--line);
+    border-radius:var(--r-md);padding:.7rem .9rem;box-shadow:var(--shadow);font-size:.82rem;line-height:1.5;
+    max-width:190px;
+  }
+  .hero-card strong{display:block;font-size:.95rem;margin-bottom:.1rem}
+  .hero-card span{color:var(--ink-2)}
+
+  /* ---------- photo strip ---------- */
+  .shots{display:grid;gap:1rem}
+  .shots figure{margin:0}
+  .shots img{width:100%;height:clamp(200px,44vw,320px);object-fit:cover;border-radius:var(--r-lg);border:1px solid var(--line)}
+  .shots figcaption{font-size:.82rem;color:var(--ink-2);margin-top:.5rem}
+
+  /* ---------- services ---------- */
+  .sec-head{display:grid;gap:.8rem;margin-bottom:2rem;max-width:62ch;justify-items:start}
+  .cards{display:grid;gap:1rem}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:1.4rem 1.3rem;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .card::after{
+    content:"";position:absolute;inset-inline-start:0;top:0;height:100%;width:4px;
+    background:linear-gradient(180deg,var(--mint),#8fd3c9);opacity:0;transition:opacity .2s ease;
+  }
+  .card:hover::after{opacity:1}
+  .card-ico{
+    width:44px;height:44px;border-radius:13px;background:var(--mint-tint);color:var(--mint-dark);
+    display:grid;place-items:center;margin-bottom:.9rem;
+  }
+  .card-ico svg{width:23px;height:23px}
+  .card h3{margin-bottom:.35rem}
+  .card p{color:var(--ink-2);font-size:.95rem}
+
+  /* ---------- why ---------- */
+  .why{background:var(--mint-tint);border-block:1px solid var(--line)}
+  .why-grid{display:grid;gap:1.2rem}
+  .why-item{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start}
+  .why-num{
+    width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--line);
+    display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--mint-dark);
+  }
+  .why-item h3{font-size:1rem;margin-bottom:.2rem}
+  .why-item p{color:var(--ink-2);font-size:.93rem}
+
+  /* ---------- team ---------- */
+  .team{display:grid;gap:1rem}
+  .person{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:1.3rem;
+    display:flex;gap:.9rem;align-items:flex-start;
+  }
+  .avatar{
+    width:52px;height:52px;flex:0 0 auto;border-radius:50%;
+    background:linear-gradient(140deg,#cfeee7,#eef8f6);
+    display:grid;place-items:center;color:var(--mint-dark);border:1px solid var(--line);
+  }
+  .avatar svg{width:26px;height:26px}
+  .person h3{font-size:1rem;margin-bottom:.15rem}
+  .person p{font-size:.88rem;color:var(--ink-2)}
+
+  /* ---------- booking ---------- */
+  .booking{
+    background:linear-gradient(150deg,var(--mint-dark),var(--mint) 60%,#12a094);
+    color:#fff;border-radius:var(--r-lg);padding:clamp(1.6rem,5vw,3rem);
+    display:grid;gap:1.4rem;position:relative;overflow:hidden;
+  }
+  .booking::after{
+    content:"";position:absolute;inset-inline-end:-60px;bottom:-80px;width:240px;height:240px;
+    border-radius:50%;border:26px solid rgba(255,255,255,.12);
+  }
+  .booking h2{color:#fff}
+  .booking p{color:rgba(255,255,255,.9);max-width:52ch}
+  .booking .btn-wa{background:#fff;color:var(--mint-dark);box-shadow:none}
+  .booking .btn-wa:hover{background:#f2fbf9}
+  .booking-note{font-size:.82rem;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:.4rem}
+  .booking-actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid;gap:1.1rem}
+  .info-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:1.35rem}
+  .info-card h3{display:flex;align-items:center;gap:.5rem;font-size:1rem;margin-bottom:.9rem}
+  .info-card h3 svg{width:19px;height:19px;color:var(--mint)}
+  .hours{width:100%;border-collapse:collapse;font-size:.92rem}
+  .hours td{padding:.45rem 0;border-bottom:1px dashed var(--line);color:var(--ink-2)}
+  .hours td:last-child{text-align:left;color:var(--ink);font-weight:600;direction:ltr}
+  .hours tr:last-child td{border-bottom:0}
+  .addr{font-size:.95rem;color:var(--ink-2);line-height:1.9}
+  .addr strong{color:var(--ink)}
+  .map{
+    margin-top:.9rem;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);
+    background:linear-gradient(160deg,#eef7f5,#e2f0ec);
+  }
+  .tel{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.15rem;direction:ltr;margin-top:.5rem}
+
+  /* ---------- footer ---------- */
+  footer{background:#08211f;color:#c9ded9;padding-block:2.4rem 1.6rem;margin-top:clamp(2rem,6vw,4rem)}
+  .foot-grid{display:grid;gap:1.6rem}
+  .foot-brand{display:flex;align-items:center;gap:.6rem;color:#fff;font-weight:700;margin-bottom:.6rem}
+  .foot-brand svg{width:34px;height:34px}
+  footer p{font-size:.88rem;line-height:1.9}
+  footer h4{color:#fff;font-size:.92rem;margin-bottom:.6rem}
+  footer li{font-size:.88rem;padding-block:.22rem}
+  footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1.1rem;
+    display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.78rem;color:#8fb3ac;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (min-width:640px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .shots{grid-template-columns:1.1fr .9fr}
+    .why-grid{grid-template-columns:repeat(2,1fr)}
+    .team{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (min-width:900px){
+    .nav{display:flex}
+    a.topbar-cta{display:inline-flex}
+    .menu-toggle{display:none}
+    .mobile-nav{display:none !important}
+    .hero-in{grid-template-columns:1.05fr .95fr;gap:2.5rem}
+    .cards{grid-template-columns:repeat(3,1fr)}
+    .why-grid{grid-template-columns:repeat(4,1fr)}
+    .team{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1.1fr .9fr}
+    .foot-grid{grid-template-columns:1.4fr 1fr 1fr}
+    .booking{grid-template-columns:1.3fr auto;align-items:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="1" y="1" width="46" height="46" rx="14" fill="#0f766e"/>
+        <path d="M15 17c0-3 2.5-5 5-5 1.6 0 2.6.7 3.5 1.6.9-.9 1.9-1.6 3.5-1.6 2.5 0 5 2 5 5 0 5.6-2.2 10.5-4 13.4-.6 1-1.6 1.6-2.7 1.6-1.3 0-2.2-.8-2.6-1.9l-1-2.6c-.2-.5-.6-.8-1.2-.8s-1 .3-1.2.8l-1 2.6c-.4 1.1-1.3 1.9-2.6 1.9-1.1 0-2.1-.6-2.7-1.6C17.2 27.5 15 22.6 15 17Z" fill="#eafaf7"/>
+      </svg>
+      <span>عيادة بسمة
+        <small>أسنان العائلة · المعادي</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="#services">الخدمات</a>
+      <a href="#why">ليه إحنا</a>
+      <a href="#team">الفريق</a>
+      <a href="#contact">المواعيد والعنوان</a>
+    </nav>
+
+    <a class="btn btn-wa topbar-cta" href="https://wa.me/201000000000?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A8%D8%B3%D9%85%D8%A9" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.6.7c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.3 7.3 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2 0 1.3.9 2.5 1 2.7.1.2 1.6 2.6 4 3.5 2 .8 2.4.7 2.9.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
+      احجز على واتساب
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mnav">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      القائمة
+    </button>
+  </div>
+
+  <nav class="mobile-nav" id="mnav" aria-label="تنقل الموبايل">
+    <a href="#services">الخدمات</a>
+    <a href="#why">ليه إحنا</a>
+    <a href="#team">الفريق</a>
+    <a href="#booking">احجز موعد</a>
+    <a href="#contact">المواعيد والعنوان</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ================= hero ================= -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="eyebrow">عيادة أسنان للعائلة · المعادي</span>
+        <h1>ابتسامة تثق فيها،<br><em>من أول زيارة</em></h1>
+        <p class="lead">
+          عيادة أسنان هادية ومريحة للكبار والأطفال: كشف واضح، شرح لكل خطوة قبل ما نبدأ،
+          ومواعيد بنلتزم بيها. لو عندك ألم أو محتاج تظبيط شكل الأسنان، ابدأ بكشف بسيط.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-wa" href="https://wa.me/201000000000?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%83%D8%B4%D9%81" target="_blank" rel="noopener">احجز كشف على واتساب</a>
+          <a class="btn btn-ghost" href="#services">شوف الخدمات</a>
+        </div>
+        <div class="chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>تعقيم لكل حالة</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>شرح قبل أي علاج</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>مواعيد للأطفال</span>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <img class="hero-photo" src="img/hero.webp" width="1200" height="900" alt="غرفة العلاج في عيادة الأسنان مع كرسي الأسنان والإضاءة" fetchpriority="high" decoding="async">
+        <div class="hero-card">
+          <strong>كشف أول</strong>
+          <span>بنسمع شكوتك، ونعمل فحص، ونشرح الخيارات قبل أي علاج.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= services ================= -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">الخدمات</span>
+        <h2>إيه اللي بنعالجه في العيادة</h2>
+        <p class="lead">من الكشف العادي لحد التقويم والتجميل. لو مش متأكد محتاج إيه، ابدأ بكشف وهنقولك بصراحة.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+          <h3>كشف وتشخيص</h3>
+          <p>فحص كامل للأسنان واللثة، وتقرير مكتوب باللي محتاج علاج واللي ممكن يستنى.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c-3 0-5 2-5 5 0 4 1.5 8 3 11 .4.8 1.6.8 2 0 .6-1.2 1-2.4 1-3.6 0 1.2.4 2.4 1 3.6.4.8 1.6.8 2 0 1.5-3 3-7 3-11 0-3-2-5-5-5-1 0-1.6.4-2 1-.4-.6-1-1-2-1Z"/></svg></div>
+          <h3>حشو وعلاج جذور</h3>
+          <p>حشو تجميلي بلون السن، وعلاج عصب بأجهزة حديثة وبنج موضعي مريح.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h16M4 15h16M9 4v16M15 4v16"/></svg></div>
+          <h3>تقويم الأسنان</h3>
+          <p>تقويم ثابت ومتحرك، ومتابعة دورية كل شهر بمخطط واضح للمدة المتوقعة.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.2 4.6 5 .7-3.6 3.6.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7L12 3Z"/></svg></div>
+          <h3>تبييض وتجميل</h3>
+          <p>تبييض بالعيادة، وحشوات تجميلية، وتقفيل الفراغات بشكل طبيعي مش مصطنع.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg></div>
+          <h3>أسنان الأطفال</h3>
+          <p>زيارة أولى بلطف، فلورايد وحشوات لبنية، وتعليم الطفل ينضف سنانه بنفسه.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4h8M12 4v5M6 21h12M9 9h6l1.5 6h-9L9 9Z"/></svg></div>
+          <h3>خلع وجراحة بسيطة</h3>
+          <p>خلع الأسنان والضروس، والحالات اللي تحتاج جراحة بسيطة، بخطة تسكين واضحة.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="shots">
+        <figure>
+          <img src="img/chair.webp" width="1200" height="900" alt="كرسي العلاج وجهاز الأشعة داخل غرفة العيادة" loading="lazy" decoding="async">
+          <figcaption>غرفة العلاج · كرسي مريح وإضاءة هادية</figcaption>
+        </figure>
+        <figure>
+          <img src="img/tools.webp" width="1200" height="900" alt="أدوات الأسنان معقمة ومجهزة قبل الكشف" loading="lazy" decoding="async">
+          <figcaption>أدوات معقمة ومجهزة لكل حالة</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= why ================= -->
+  <section class="section why" id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">ليه إحنا</span>
+        <h2>أربع حاجات بنعملها بشكل مختلف</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <span class="why-num">١</span>
+          <div>
+            <h3>شرح قبل العلاج</h3>
+            <p>بتعرف إيه المشكلة، وإيه الخيارات، وتكلفة كل خيار، قبل ما نبدأ أي حاجة.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-num">٢</span>
+          <div>
+            <h3>مواعيد بنحترمها</h3>
+            <p>بنحجز بعدد محدود في اليوم، فمش هتقعد تستنى على الكرسي ساعة.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-num">٣</span>
+          <div>
+            <h3>تعقيم واضح</h3>
+            <p>أدوات معقمة لكل حالة، وأكياس أحادية الاستخدام قدامك.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-num">٤</span>
+          <div>
+            <h3>جو مش مرعب</h3>
+            <p>عيادة هادية وإضاءة مريحة، ومناسب للاطفال واللي عنده قلق من طبيب الأسنان.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= team ================= -->
+  <section class="section" id="team">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">الفريق</span>
+        <h2>مين هتشوفه في العيادة</h2>
+        <p class="lead">الفريق بيتقسم على التخصصات، وكل حالة بتتحول للأنسب ليها.</p>
+      </div>
+      <div class="team">
+        <article class="person">
+          <div class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></div>
+          <div>
+            <h3>طبيب أسنان عام</h3>
+            <p>الكشف، الحشو، الخلع، وعلاج اللثة الأساسي.</p>
+          </div>
+        </article>
+        <article class="person">
+          <div class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></div>
+          <div>
+            <h3>أخصائي علاج جذور</h3>
+            <p>حالات العصب المعقدة وإعادة العلاج.</p>
+          </div>
+        </article>
+        <article class="person">
+          <div class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></div>
+          <div>
+            <h3>أخصائي تقويم</h3>
+            <p>تقييم التقويم، والخطة الشهرية للمتابعة.</p>
+          </div>
+        </article>
+        <article class="person">
+          <div class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></div>
+          <div>
+            <h3>فريق الاستقبال والتمريض</h3>
+            <p>الحجز، المتابعة، وتحضير الأدوات لكل حالة.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= booking ================= -->
+  <section class="section" id="booking" style="padding-block:0">
+    <div class="wrap">
+      <div class="booking">
+        <div>
+          <h2>احجز موعدك في دقيقة</h2>
+          <p style="margin-top:.7rem">
+            ابعتلنا على واتساب: اسمك، والشكوى في سطر، والوقت اللي يناسبك.
+            هنرد عليك بأقرب ميعاد متاح.
+          </p>
+          <div class="booking-actions" style="margin-top:1.4rem">
+            <a class="btn btn-wa" href="https://wa.me/201000000000?text=%D8%A7%D8%B3%D9%85%D9%8A%3A%20%0A%D8%A7%D9%84%D8%B4%D9%83%D9%88%D9%89%3A%20%0A%D8%A7%D9%84%D9%88%D9%82%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%3A%20" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.6.7c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.3 7.3 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2 0 1.3.9 2.5 1 2.7.1.2 1.6 2.6 4 3.5 2 .8 2.4.7 2.9.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
+              ابدأ المحادثة
+            </a>
+            <span class="booking-note">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v5h1"/></svg>
+              للحالات الطارئة: اتصل بالعيادة مباشرة
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= contact ================= -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">المواعيد والعنوان</span>
+        <h2>تلاقينا فين وإمتى</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="info-card">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            مواعيد العمل
+          </h3>
+          <table class="hours">
+            <tbody>
+              <tr><td>السبت – الأربعاء</td><td>10:00 – 21:00</td></tr>
+              <tr><td>الخميس</td><td>10:00 – 17:00</td></tr>
+              <tr><td>الجمعة</td><td>14:00 – 20:00</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:.9rem;font-size:.85rem;color:var(--ink-2)">
+            آخر ميعاد حجز قبل الإغلاق بساعة. الحالات الطارئة بنستقبلها في نفس اليوم لو فيه مكان.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-5.4-7-11a7 7 0 1 1 14 0c0 5.6-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            العنوان والتواصل
+          </h3>
+          <p class="addr">
+            <strong>١٢٤ شارع المثال</strong><br>
+            الدور الثاني، فوق الصيدلية<br>
+            المعادي، القاهرة
+          </p>
+          <a class="tel" href="tel:+201000000000" dir="ltr">+20 100 000 0000</a>
+          <div class="map" aria-hidden="true">
+            <svg viewBox="0 0 400 150" style="display:block;width:100%;height:auto">
+              <rect width="400" height="150" fill="#eef7f5"/>
+              <g stroke="#cfe6e0" stroke-width="10" fill="none">
+                <path d="M-10 45h420"/><path d="M-10 105h420"/>
+                <path d="M90 -10v170"/><path d="M250 -10v170"/>
+              </g>
+              <g stroke="#ffffff" stroke-width="2" stroke-dasharray="8 10" fill="none" opacity=".9">
+                <path d="M-10 45h420"/><path d="M90 -10v170"/>
+              </g>
+              <circle cx="250" cy="105" r="9" fill="#0f766e"/>
+              <circle cx="250" cy="105" r="17" fill="#0f766e" opacity=".18"/>
+              <text x="250" y="86" text-anchor="middle" font-family="Tahoma,sans-serif" font-size="12" fill="#0a5a54">العيادة</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="1" y="1" width="46" height="46" rx="14" fill="#0f766e"/>
+            <path d="M15 17c0-3 2.5-5 5-5 1.6 0 2.6.7 3.5 1.6.9-.9 1.9-1.6 3.5-1.6 2.5 0 5 2 5 5 0 5.6-2.2 10.5-4 13.4-.6 1-1.6 1.6-2.7 1.6-1.3 0-2.2-.8-2.6-1.9l-1-2.6c-.2-.5-.6-.8-1.2-.8s-1 .3-1.2.8l-1 2.6c-.4 1.1-1.3 1.9-2.6 1.9-1.1 0-2.1-.6-2.7-1.6C17.2 27.5 15 22.6 15 17Z" fill="#eafaf7"/>
+          </svg>
+          عيادة بسمة
+        </div>
+        <p>عيادة أسنان للعائلة في المعادي. كشف، علاج، تقويم وتجميل، بمواعيد واضحة وشرح قبل أي خطوة.</p>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#services">الخدمات</a></li>
+          <li><a href="#why">ليه إحنا</a></li>
+          <li><a href="#team">الفريق</a></li>
+          <li><a href="#booking">احجز موعد</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="tel:+201000000000" dir="ltr">+20 100 000 0000</a></li>
+          <li><a href="https://wa.me/201000000000" target="_blank" rel="noopener">واتساب العيادة</a></li>
+          <li>١٢٤ شارع المثال، المعادي</li>
+          <li>السبت – الأربعاء · 10:00 – 21:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr">2026</span> عيادة بسمة. كل الحقوق محفوظة.</span>
+      <span>تصميم الموقع بواسطة <a href="https://github.com/goeva1001-cpu" target="_blank" rel="noopener">goeva1001-cpu</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var btn = document.querySelector('.menu-toggle');
+    var nav = document.getElementById('mnav');
+    if(!btn || !nav) return;
+    btn.addEventListener('click', function(){
+      var open = nav.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A'){
+        nav.classList.remove('is-open');
+        btn.setAttribute('aria-expanded','false');
+      }
+    });
+    var y = document.getElementById('yr');
+    if(y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
