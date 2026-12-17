@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<!--
+  نموذج تصميم لموقع مستشفى.
+  كل البيانات (الاسم، الرقم، العنوان، المواعيد) أمثلة للعرض فقط.
+  الرقم 0103 000 0000 رقم وهمي — استبدله برقم المستشفى قبل أي استخدام حقيقي.
+  الصور من Pexels برخصة الاستخدام المجاني — التفاصيل في README المستودع.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مستشفى النيل | عيادات خارجية وطوارئ</title>
+<meta name="description" content="مستشفى النيل: عيادات خارجية في التخصصات المختلفة، قسم طوارئ، تحاليل وأشعة، وغرف تنويم، بمواعيد واضحة وخدمة استقبال على مدار اليوم.">
+<meta name="theme-color" content="#0b4a52">
+<style>
+  :root{
+    --ink:#0b1f24;
+    --ink-soft:#4b6167;
+    --teal:#0b4a52;
+    --teal-2:#08383e;
+    --green:#0f8a68;
+    --green-dark:#0a6b51;
+    --paper:#f5f8f8;
+    --white:#fff;
+    --line:#d9e3e4;
+    --sand:#e9f1f0;
+    --font:"Dubai","Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+    --r:4px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:15.5px;line-height:1.7;-webkit-text-size-adjust:100%}
+  h1,h2,h3,h4{margin:0;line-height:1.3;font-weight:700}
+  h1{font-size:clamp(1.75rem,5.4vw,2.9rem)}
+  h2{font-size:clamp(1.3rem,3.6vw,1.9rem)}
+  h3{font-size:1rem}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  ul{margin:0;padding:0;list-style:none}
+  img{max-width:100%;display:block}
+  .wrap{width:min(1160px,100% - 2rem);margin-inline:auto}
+  .section{padding-block:clamp(2.2rem,5.5vw,3.6rem)}
+  .kicker{font-size:.76rem;font-weight:700;color:var(--green-dark);display:inline-flex;align-items:center;gap:.45rem}
+  .kicker::before{content:"";width:14px;height:2px;background:var(--green);display:block}
+  .lead{color:var(--ink-soft);font-size:.98rem;max-width:62ch}
+
+  /* utility bar */
+  .util{background:var(--teal-2);color:#bcd3d5;font-size:.76rem}
+  .util-in{display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;justify-content:space-between;padding-block:.4rem}
+  .util strong{color:#fff}
+  .util a{color:#fff}
+  .util .em{color:#ffd9a8}
+
+  /* header */
+  .top{position:sticky;top:0;z-index:60;background:var(--teal);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.12)}
+  .top-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.6rem}
+  .brand{display:flex;align-items:center;gap:.6rem;color:#fff}
+  .brand svg{width:38px;height:38px;flex:0 0 auto}
+  .brand b{font-size:1.05rem;display:block;line-height:1.2}
+  .brand span{font-size:.68rem;color:#a9c6c8;display:block}
+  .nav{display:none;gap:1.3rem;font-size:.88rem;color:#cfe0e1}
+  .nav a:hover{color:#fff}
+  .burger{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:var(--r);padding:.42rem .7rem;font:inherit;font-size:.8rem;cursor:pointer}
+  .mnav{display:none;background:var(--teal-2)}
+  .mnav.open{display:block}
+  .mnav a{display:block;padding:.75rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.08);color:#d6e5e6;font-size:.9rem}
+  a.top-cta{display:none}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:.75rem 1.2rem;border-radius:var(--r);font-weight:700;font-size:.92rem;border:1px solid transparent;cursor:pointer}
+  .btn-green{background:var(--green);color:#fff}
+  .btn-green:hover{background:var(--green-dark)}
+  .btn-white{background:#fff;color:var(--teal)}
+  .btn-white:hover{background:#eef5f4}
+  .btn-line{border-color:rgba(255,255,255,.4);color:#fff}
+  .btn-line:hover{border-color:#fff}
+
+  /* hero */
+  .hero{position:relative;color:#fff;isolation:isolate}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(260deg,rgba(8,40,45,.95) 12%,rgba(8,40,45,.78) 55%,rgba(8,40,45,.4));z-index:-1}
+  .hero-in{padding-block:clamp(2.2rem,6vw,4rem);display:grid;gap:1.8rem}
+  .hero h1{color:#fff;margin-block:.8rem .8rem}
+  .hero p{color:#cfe0e1;max-width:52ch;font-size:1rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  .tile{
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--r);
+    padding:.85rem .8rem;backdrop-filter:blur(4px)
+  }
+  .tile b{display:block;font-size:.92rem;color:#fff;margin-bottom:.15rem}
+  .tile span{font-size:.74rem;color:#b9d1d3;line-height:1.5;display:block}
+  .tile svg{width:20px;height:20px;color:#8fd9c2;margin-bottom:.35rem}
+
+  /* departments */
+  .depts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.6rem}
+  .dept{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1rem .9rem;
+    display:grid;gap:.2rem;transition:border-color .15s ease
+  }
+  .dept:hover{border-color:var(--green)}
+  .dept svg{width:20px;height:20px;color:var(--green);margin-bottom:.3rem}
+  .dept b{font-size:.94rem}
+  .dept span{font-size:.78rem;color:var(--ink-soft);line-height:1.55}
+
+  /* photo band */
+  .band{position:relative;color:#fff;isolation:isolate;margin-top:1rem}
+  .band img{width:100%;height:clamp(240px,42vw,360px);object-fit:cover;position:absolute;inset:0;z-index:-2}
+  .band::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(8,40,45,.95),rgba(8,40,45,.62));z-index:-1}
+  .band-in{padding-block:clamp(2rem,6vw,3.4rem)}
+  .band h2{color:#fff}
+  .band p{color:#c9dedf;margin-top:.6rem;max-width:56ch;font-size:.95rem}
+  .band-facts{display:grid;gap:.8rem;margin-top:1.4rem}
+  .band-facts div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:.7rem .8rem;font-size:.82rem;color:#d8e8e9}
+  .band-facts b{display:block;color:#fff;font-size:.9rem;margin-bottom:.1rem}
+
+  /* why */
+  .why-grid{display:grid;gap:.9rem;margin-top:1.6rem}
+  .why{background:#fff;border:1px solid var(--line);border-top:3px solid var(--green);border-radius:var(--r);padding:1.1rem 1rem}
+  .why h3{margin-bottom:.25rem}
+  .why p{color:var(--ink-soft);font-size:.88rem}
+
+  /* team */
+  .team{display:grid;gap:.7rem;margin-top:1.6rem}
+  .member{display:flex;gap:.8rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.9rem}
+  .badge{
+    width:46px;height:46px;flex:0 0 auto;border-radius:var(--r);display:grid;place-items:center;
+    background:var(--sand);color:var(--teal);font-weight:700;font-size:.72rem;border:1px solid var(--line);text-align:center;line-height:1.2
+  }
+  .member b{font-size:.94rem;display:block}
+  .member span{font-size:.8rem;color:var(--ink-soft)}
+  .team-note{font-size:.78rem;color:var(--ink-soft);margin-top:.9rem}
+
+  /* booking */
+  .booking{background:var(--green);color:#fff;border-radius:var(--r);padding:clamp(1.4rem,4vw,2.4rem);display:grid;gap:1.1rem}
+  .booking h2{color:#fff}
+  .booking p{color:rgba(255,255,255,.9);margin-top:.5rem;max-width:54ch;font-size:.94rem}
+  .booking .btn-white{color:var(--green-dark)}
+
+  /* info tables */
+  .cols{display:grid;gap:1rem}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.1rem}
+  .card h3{display:flex;align-items:center;gap:.45rem;font-size:.96rem;margin-bottom:.8rem}
+  .card h3 svg{width:17px;height:17px;color:var(--green);flex:0 0 auto}
+  table.tb{width:100%;border-collapse:collapse;font-size:.88rem}
+  table.tb th{text-align:right;color:var(--ink-soft);font-weight:600;padding-block:.4rem;border-bottom:1px solid var(--line);font-size:.8rem}
+  table.tb td{padding-block:.45rem;border-bottom:1px solid var(--line);color:var(--ink-soft)}
+  table.tb td:last-child{text-align:left;color:var(--ink);font-weight:600;direction:ltr}
+  table.tb tr:last-child td{border-bottom:0}
+  .addr{color:var(--ink-soft);line-height:1.95;font-size:.9rem}
+  .addr strong{color:var(--ink)}
+  .tel{display:inline-block;direction:ltr;font-weight:700;font-size:1.1rem;color:var(--teal);margin-block:.5rem}
+  .map{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:.8rem;background:#eaf1f1}
+
+  /* footer */
+  footer{background:var(--teal-2);color:#a9c6c8;padding-block:2.2rem 1.2rem;margin-top:clamp(2rem,5vw,3rem)}
+  .fgrid{display:grid;gap:1.4rem}
+  .fbrand{display:flex;align-items:center;gap:.55rem;color:#fff;font-weight:700;margin-bottom:.5rem}
+  .fbrand svg{width:30px;height:30px}
+  footer p,footer li{font-size:.83rem;line-height:1.95}
+  footer h4{color:#fff;font-size:.85rem;margin-bottom:.5rem}
+  footer a:hover{color:#fff}
+  .fbottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.5rem;padding-top:.9rem;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;font-size:.74rem;color:#7f9ea1}
+
+  @media (min-width:620px){
+    .depts{grid-template-columns:repeat(2,1fr)}
+    .why-grid{grid-template-columns:repeat(2,1fr)}
+    .team{grid-template-columns:1fr 1fr}
+    .cols{grid-template-columns:1fr 1fr}
+    .tiles{grid-template-columns:1fr 1fr}
+    .band-facts{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (min-width:900px){
+    .nav{display:flex}
+    a.top-cta{display:inline-flex}
+    .burger{display:none}
+    .mnav{display:none !important}
+    .hero-in{grid-template-columns:1.15fr .85fr;align-items:center;gap:2rem}
+    .depts{grid-template-columns:repeat(4,1fr)}
+    .why-grid{grid-template-columns:repeat(4,1fr)}
+    .fgrid{grid-template-columns:1.5fr 1fr 1fr 1fr}
+    .booking{grid-template-columns:1.5fr auto;align-items:center}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="util">
+  <div class="wrap util-in">
+    <span>استقبال وطوارئ على مدار اليوم · <a href="tel:+201030000000" dir="ltr">+20 103 000 0000</a></span>
+    <span class="em">الزيارة: 14:00 – 19:00 · العيادات الخارجية: 9:00 – 17:00</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="6" fill="#0f8a68"/>
+        <path d="M20 9v22M9 20h22" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>
+      <span>
+        <b>مستشفى النيل</b>
+        <span>عيادات خارجية · طوارئ · تحاليل وأشعة</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="التنقل">
+      <a href="#depts">الأقسام</a>
+      <a href="#why">ليه المستشفى</a>
+      <a href="#team">رؤساء الأقسام</a>
+      <a href="#contact">المواعيد والعنوان</a>
+    </nav>
+    <a class="btn btn-green top-cta" href="https://wa.me/201030000000?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9" target="_blank" rel="noopener">احجز عيادة خارجية</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      الأقسام
+    </button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="تنقل الموبايل">
+    <a href="#depts">الأقسام والعيادات</a>
+    <a href="#why">ليه المستشفى</a>
+    <a href="#team">رؤساء الأقسام</a>
+    <a href="#booking">حجز موعد</a>
+    <a href="#contact">المواعيد والعنوان</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <img src="img/building.webp" width="1200" height="900" alt="مبنى المستشفى من الخارج" fetchpriority="high" decoding="async">
+    <div class="wrap hero-in">
+      <div>
+        <span class="kicker" style="color:#8fd9c2">مستشفى عام · القاهرة</span>
+        <h1>عيادات خارجية، طوارئ، وتحاليل<br>في مكان واحد</h1>
+        <p>
+          مستشفى النيل بيقدّم رعاية طبية في التخصصات الأساسية، مع قسم طوارئ شغال طول اليوم،
+          ومعمل تحاليل وأشعة داخل المبنى، عشان الحالة تخلص في زيارة واحدة.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-green" href="https://wa.me/201030000000?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.6.7c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.3 7.3 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2 0 1.3.9 2.5 1 2.7.1.2 1.6 2.6 4 3.5 2 .8 2.4.7 2.9.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
+            احجز على واتساب
+          </a>
+          <a class="btn btn-line" href="tel:+201030000000">اتصل بالاستقبال</a>
+        </div>
+      </div>
+
+      <div class="tiles">
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>
+          <b>طوارئ ٢٤ ساعة</b>
+          <span>استقبال الحالات الحرجة في أي وقت</span>
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+          <b>عيادات خارجية</b>
+          <span>مواعيد محجوزة في التخصصات</span>
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 3h6v4l3 9a4 4 0 0 1-3.8 5H9.8A4 4 0 0 1 6 16l3-9V3Z"/><path d="M7 13h10"/></svg>
+          <b>تحاليل وأشعة</b>
+          <span>المعمل والأشعة داخل المبنى</span>
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 20V9l9-6 9 6v11"/><path d="M9 20v-6h6v6"/></svg>
+          <b>غرف تنويم</b>
+          <span>إقامة قصيرة ومتابعة يومية</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="depts">
+    <div class="wrap">
+      <span class="kicker">الأقسام والعيادات</span>
+      <h2 style="margin-top:.5rem">التخصصات المتاحة</h2>
+      <p class="lead" style="margin-top:.5rem">كل عيادة ليها أيام محددة في الأسبوع. المواعيد بتتحجز من الاستقبال أو واتساب.</p>
+
+      <div class="depts">
+        <a class="dept" href="#booking">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg>
+          <b>الباطنة العامة</b>
+          <span>كشف، متابعة، وتحويل للتخصصات</span>
+        </a>
+        <a class="dept" href="#booking">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 22V10h6l1.5-6H18l-1 6h1v12"/><path d="M4 22h16"/></svg>
+          <b>جراحة عامة</b>
+          <span>تقييم جراحي ومتابعة ما بعد العمليات</span>
+        </a>
+        <a class="dept" href="#booking">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h4l2-5 3 10 2-5h5"/></svg>
+          <b>القلب والأوعية</b>
+          <span>كشف، رسم قلب، ومتابعة الضغط</span>
+        </a>
+        <a class="dept" href="#booking">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+          <b>الأطفال</b>
+          <span>كشف ومتابعة نمو وتطعيمات</span>
+        </a>
+        <a class="dept" href="#booking">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3c-3 0-5 2-5 5 0 4 1.5 8 3 11 .4.8 1.6.8 2 0 .6-1.2 1-2.4 1-3.6 0 1.2.4 2.4 1 3.6.4.8 1.6.8 2 0 1.5-3 3-7 3-11 0-3-2-5-5-5-1 0-1.6.4-2 1-.4-.6-1-1-2-1Z"/></svg>
+          <b>الأسنان</b>
+          <span>كشف، حشو، وتنظيف الجير</span>
+        </a>
+        <a class="dept" href="#booking">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20V8l8-5 8 5v12"/><path d="M9 20v-7h6v7"/></svg>
+          <b>النساء والتوليد</b>
+          <span>متابعة حمل وكشف دوري</span>
+        </a>
+        <a class="dept" href="#booking">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l4 2"/></svg>
+          <b>العظام</b>
+          <span>كسور، خشونة، وتأهيل حركي</span>
+        </a>
+        <a class="dept" href="#booking">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+          <b>الطوارئ</b>
+          <span>استقبال ٢٤ ساعة بدون حجز</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <img src="img/corridor.webp" width="1200" height="900" alt="ممر داخلي في المستشفى" loading="lazy" decoding="async">
+    <div class="wrap band-in">
+      <h2>من الباب لحد النتيجة</h2>
+      <p>الاستقبال بيسجل الحالة، العيادة بتحوّل للمعمل أو الأشعة لو محتاج، والنتيجة بتوصلك في نفس اليوم في معظم الحالات.</p>
+      <div class="band-facts">
+        <div><b>خطوة واحدة</b>تسجيل، كشف، تحاليل، ونتيجة</div>
+        <div><b>ملف موحد</b>كل الزيارات في ملف واحد على السيستم</div>
+        <div><b>تحويل داخلي</b>من عيادة لعيادة بدون حجز جديد</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="wrap">
+      <span class="kicker">ليه المستشفى</span>
+      <h2 style="margin-top:.5rem">حاجات بتفرق في يوم الزيارة</h2>
+      <div class="why-grid">
+        <div class="why">
+          <h3>طوارئ شغالة دايمًا</h3>
+          <p>قسم الطوارئ مستلم على مدار اليوم، مش مواعيد محددة.</p>
+        </div>
+        <div class="why">
+          <h3>كل التخصصات في مبنى</h3>
+          <p>مش محتاج تتنقل بين مراكز مختلفة عشان تكمل الفحوصات.</p>
+        </div>
+        <div class="why">
+          <h3>مواعيد محجوزة</h3>
+          <p>العيادات الخارجية بمواعيد، عشان الانتظار يبقى أقصر.</p>
+        </div>
+        <div class="why">
+          <h3>تسعير واضح</h3>
+          <p>بتعرف تكلفة الكشف والفحوصات قبل ما تبدأ.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="team" style="padding-top:0">
+    <div class="wrap">
+      <span class="kicker">الفريق</span>
+      <h2 style="margin-top:.5rem">رؤساء الأقسام</h2>
+      <div class="team">
+        <div class="member">
+          <div class="badge" aria-hidden="true">باطنة</div>
+          <div><b>رئيس قسم الباطنة</b><span>الكشف العام والحالات المزمنة</span></div>
+        </div>
+        <div class="member">
+          <div class="badge" aria-hidden="true">جراحة</div>
+          <div><b>رئيس قسم الجراحة</b><span>التقييم الجراحي والمتابعة</span></div>
+        </div>
+        <div class="member">
+          <div class="badge" aria-hidden="true">قلب</div>
+          <div><b>رئيس قسم القلب</b><span>الكشف والتخطيط والمتابعة</span></div>
+        </div>
+        <div class="member">
+          <div class="badge" aria-hidden="true">طوارئ</div>
+          <div><b>مسؤول قسم الطوارئ</b><span>استقبال وتصنيف الحالات</span></div>
+        </div>
+        <div class="member">
+          <div class="badge" aria-hidden="true">معمل</div>
+          <div><b>مسؤول المعمل</b><span>التحاليل والنتائج</span></div>
+        </div>
+        <div class="member">
+          <div class="badge" aria-hidden="true">تمريض</div>
+          <div><b>مدير التمريض</b><span>الأقسام الداخلية والعيادات</span></div>
+        </div>
+      </div>
+      <p class="team-note">الأدوار عامة للعرض. في النسخة النهائية بيتحط اسم وصورة كل رئيس قسم من فريق المستشفى.</p>
+    </div>
+  </section>
+
+  <section class="section" id="booking" style="padding-block:0">
+    <div class="wrap">
+      <div class="booking">
+        <div>
+          <h2>احجز عيادة خارجية</h2>
+          <p>ابعت على واتساب: الاسم، التخصص المطلوب، والوقت المناسب. هنرد بأقرب ميعاد متاح في العيادة.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1.1rem">
+            <a class="btn btn-white" href="https://wa.me/201030000000?text=%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%20%0A%D8%A7%D9%84%D8%AA%D8%AE%D8%B5%D8%B5%3A%20%0A%D8%A7%D9%84%D9%88%D9%82%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%3A%20" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.6.7c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.3 7.3 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2 0 1.3.9 2.5 1 2.7.1.2 1.6 2.6 4 3.5 2 .8 2.4.7 2.9.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
+              ابدأ المحادثة
+            </a>
+            <a class="btn btn-line" href="tel:+201030000000">اتصل بالاستقبال</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <span class="kicker">المواعيد والعنوان</span>
+      <h2 style="margin-top:.5rem">المواعيد والعنوان</h2>
+      <div class="cols" style="margin-top:1.4rem">
+        <div class="card">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            مواعيد الأقسام
+          </h3>
+          <table class="tb">
+            <tbody>
+              <tr><th>القسم</th><th>المواعيد</th></tr>
+              <tr><td>الاستقبال والطوارئ</td><td>24 ساعة</td></tr>
+              <tr><td>العيادات الخارجية</td><td>09:00 – 17:00</td></tr>
+              <tr><td>المعمل والتحاليل</td><td>08:00 – 20:00</td></tr>
+              <tr><td>الأشعة</td><td>09:00 – 18:00</td></tr>
+              <tr><td>الزيارة</td><td>14:00 – 19:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-5.4-7-11a7 7 0 1 1 14 0c0 5.6-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            العنوان والتواصل
+          </h3>
+          <p class="addr">
+            <strong>٥٦ شارع المثال</strong><br>
+            ميدان المستشفى، الدور الأرضي (الاستقبال)<br>
+            مدينة نصر، القاهرة
+          </p>
+          <a class="tel" href="tel:+201030000000" dir="ltr">+20 103 000 0000</a>
+          <div class="map" aria-hidden="true">
+            <svg viewBox="0 0 400 140" style="width:100%;height:auto;display:block">
+              <rect width="400" height="140" fill="#eaf1f1"/>
+              <g stroke="#d3e0e1" stroke-width="9" fill="none">
+                <path d="M-10 44h420"/><path d="M-10 104h420"/><path d="M110 -10v160"/><path d="M270 -10v160"/>
+              </g>
+              <g stroke="#fff" stroke-width="2" stroke-dasharray="7 9" fill="none" opacity=".9">
+                <path d="M-10 104h420"/><path d="M270 -10v160"/>
+              </g>
+              <rect x="258" y="32" width="24" height="24" rx="3" fill="#0f8a68"/>
+              <text x="270" y="24" text-anchor="middle" font-family="Tahoma,sans-serif" font-size="12" fill="#0b4a52">المستشفى</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="fbrand">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="1" y="1" width="38" height="38" rx="6" fill="#0f8a68"/>
+            <path d="M20 9v22M9 20h22" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+          مستشفى النيل
+        </div>
+        <p>عيادات خارجية في التخصصات الأساسية، طوارئ على مدار اليوم، ومعمل وأشعة داخل المبنى.</p>
+      </div>
+      <div>
+        <h4>الأقسام</h4>
+        <ul>
+          <li><a href="#depts">الباطنة</a></li>
+          <li><a href="#depts">الجراحة</a></li>
+          <li><a href="#depts">القلب</a></li>
+          <li><a href="#depts">الأطفال</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>المريض</h4>
+        <ul>
+          <li><a href="#booking">حجز موعد</a></li>
+          <li><a href="#contact">مواعيد الزيارة</a></li>
+          <li><a href="#contact">العنوان</a></li>
+          <li><a href="#team">رؤساء الأقسام</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="tel:+201030000000" dir="ltr">+20 103 000 0000</a></li>
+          <li><a href="https://wa.me/201030000000" target="_blank" rel="noopener">واتساب الحجز</a></li>
+          <li>٥٦ شارع المثال، مدينة نصر</li>
+          <li>طوارئ ٢٤ ساعة</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© <span id="yr">2026</span> مستشفى النيل. كل الحقوق محفوظة.</span>
+      <span>تصميم الموقع بواسطة <a href="https://github.com/goeva1001-cpu" target="_blank" rel="noopener">goeva1001-cpu</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var b=document.querySelector('.burger'), n=document.getElementById('mnav');
+    if(b&&n){
+      b.addEventListener('click',function(){
+        var o=n.classList.toggle('open');
+        b.setAttribute('aria-expanded', o?'true':'false');
+      });
+      n.addEventListener('click',function(e){
+        if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false');}
+      });
+    }
+    var y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
